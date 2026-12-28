@@ -38,4 +38,18 @@
     <string name="cd_journal_empty">Open golden dream journal with floating moon and stars</string>
     <string name="cd_clear_input">Clear dream text</string>
     <string name="saved_offline_badge">Saved locally · 100% offline</string>
+    <string name="saved_ai_badge">Decoded with Gemini AI · Saved locally</string>
+    <string name="brand_subtitle">Gemini AI + Offline · स्वप्न रहस्य</string>
+    <string name="mode_gemini_ai">Gemini AI</string>
+    <string name="mode_offline">Offline</string>
+    <string name="decode_button_loading">Consulting Gemini…</string>
+    <string name="ai_retry_button">Retry</string>
+    <string name="ai_use_offline_button">Decode Offline</string>
+    <string name="ai_badge_label">Gemini AI</string>
+    <string name="guide_chat_title">Ask Swapna Guide · और पूछें</string>
+    <string name="guide_chat_subtitle">Ask a follow-up question in Hindi, English, or Hinglish</string>
+    <string name="guide_chat_placeholder">Ask about a symbol, timing, or deeper meaning…</string>
+    <string name="guide_chat_send">Send message</string>
+    <string name="guide_chip_remedy">Any calming ritual?</string>
+    <string name="guide_chip_career">Career or family clue?</string>
 </resources>

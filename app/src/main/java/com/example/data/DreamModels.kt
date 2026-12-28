@@ -85,7 +85,8 @@ data class DreamAnalysisResult(
     val sentimentLabelEn: String,
     val sentimentLabelHi: String,
     val sentimentScore: Int, // 0..100
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
+    val isAiGenerated: Boolean = false
 )
 
 @Entity(tableName = "dream_entries")
@@ -105,7 +106,8 @@ data class DreamEntity(
     val sentimentLabelEn: String,
     val sentimentLabelHi: String,
     val sentimentScore: Int,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
+    val isAiGenerated: Boolean = false
 ) {
     val mood: DreamMood get() = DreamMood.fromId(moodId)
     val symbolIds: List<String>

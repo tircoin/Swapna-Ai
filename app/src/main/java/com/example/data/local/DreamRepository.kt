@@ -26,7 +26,8 @@ class DreamRepository(private val dreamDao: DreamDao) {
             sentimentLabelEn = result.sentimentLabelEn,
             sentimentLabelHi = result.sentimentLabelHi,
             sentimentScore = result.sentimentScore,
-            createdAt = result.createdAt
+            createdAt = result.createdAt,
+            isAiGenerated = result.isAiGenerated
         )
         return dreamDao.insertDream(entity)
     }

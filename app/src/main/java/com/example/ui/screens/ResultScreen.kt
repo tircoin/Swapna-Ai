@@ -72,7 +72,9 @@ import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.data.DreamAnalysisResult
 import com.example.service.ShareCardGenerator
+import com.example.ui.GuideChatUiState
 import com.example.ui.components.GlassDreamCard
+import com.example.ui.components.SwapnaGuideChatCard
 import com.example.ui.theme.AntiqueGold
 import com.example.ui.theme.AuspiciousEmerald
 import com.example.ui.theme.BrightGold
@@ -97,6 +99,9 @@ import kotlin.math.sin
 fun ResultScreen(
     result: DreamAnalysisResult,
     bonusUnlocked: Boolean,
+    chatState: GuideChatUiState,
+    onChatInputChange: (String) -> Unit,
+    onSendChatMessage: (String?) -> Unit,
     onUnlockBonus: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
@@ -335,13 +340,23 @@ fun ResultScreen(
                             horizontalArrangement = Arrangement.spacedBy(5.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.CheckCircle,
+                                imageVector = if (result.isAiGenerated) {
+                                    Icons.Rounded.AutoAwesome
+                                } else {
+                                    Icons.Rounded.CheckCircle
+                                },
                                 contentDescription = null,
-                                tint = AuspiciousEmerald,
+                                tint = if (result.isAiGenerated) BrightGold else AuspiciousEmerald,
                                 modifier = Modifier.size(14.dp)
                             )
                             Text(
-                                text = stringResource(R.string.saved_offline_badge),
+                                text = stringResource(
+                                    if (result.isAiGenerated) {
+                                        R.string.saved_ai_badge
+                                    } else {
+                                        R.string.saved_offline_badge
+                                    }
+                                ),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MistLavender
                             )
@@ -448,6 +463,15 @@ fun ResultScreen(
                     }
                 }
             }
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            // Interactive Gemini Follow-up Dream Guide Chat
+            SwapnaGuideChatCard(
+                chatState = chatState,
+                onInputChange = onChatInputChange,
+                onSendMessage = onSendChatMessage
+            )
 
             if (shareError != null) {
                 Spacer(modifier = Modifier.height(8.dp))

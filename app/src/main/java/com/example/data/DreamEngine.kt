@@ -61,7 +61,7 @@ class DreamEngine(private val context: Context) {
     fun getCategories(): List<String> =
         listOf("All") + symbols.map { it.category }.distinct().sorted()
 
-    fun analyze(rawDreamText: String, mood: DreamMood): DreamAnalysisResult {
+    fun matchSymbols(rawDreamText: String): List<DreamSymbol> {
         val cleaned = rawDreamText.trim()
         val lower = cleaned.lowercase(Locale.ROOT)
         val tokens = lower.split(Regex("[\\s,.;:!?()\"'“”‘’/\\-]+"))
@@ -69,7 +69,7 @@ class DreamEngine(private val context: Context) {
             .toSet()
 
         // Weighted keyword match across English, Devanagari Hindi, and Hinglish spellings
-        val scored = symbols.mapNotNull { symbol ->
+        return symbols.mapNotNull { symbol ->
             var score = 0
             for (kw in symbol.keywords) {
                 val hasDevanagari = kw.any { it in '\u0900'..'\u097F' }
@@ -89,6 +89,12 @@ class DreamEngine(private val context: Context) {
             .sortedByDescending { it.second }
             .map { it.first }
             .take(4)
+    }
+
+    fun analyze(rawDreamText: String, mood: DreamMood): DreamAnalysisResult {
+        val cleaned = rawDreamText.trim()
+        val lower = cleaned.lowercase(Locale.ROOT)
+        val scored = matchSymbols(cleaned)
 
         // Sentiment calculation blending symbol polarity + selected mood + cue words
         var sentiment = 0.0

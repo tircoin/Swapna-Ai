@@ -46,6 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.service.configureAppCheck
 import com.example.ui.SwapnaTab
 import com.example.ui.SwapnaViewModel
 import com.example.ui.components.CelestialStarfieldBackground
@@ -63,6 +64,8 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Configure Firebase App Check with launch intent before any UI, ViewModel, or Firebase call.
+        configureAppCheck(this, intent)
         enableEdgeToEdge()
         setContent {
             SwapnaAITheme {
@@ -79,6 +82,7 @@ private fun SwapnaAppRoot(
     val activeTab by viewModel.activeTab.collectAsStateWithLifecycle()
     val activeResult by viewModel.activeResult.collectAsStateWithLifecycle()
     val bonusUnlocked by viewModel.bonusUnlocked.collectAsStateWithLifecycle()
+    val guideChatState by viewModel.guideChatState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
@@ -173,6 +177,9 @@ private fun SwapnaAppRoot(
                             ResultScreen(
                                 result = currentResult,
                                 bonusUnlocked = bonusUnlocked,
+                                chatState = guideChatState,
+                                onChatInputChange = { viewModel.updateGuideChatInput(it) },
+                                onSendChatMessage = { viewModel.sendGuideChatMessage(it) },
                                 onUnlockBonus = { viewModel.unlockBonusReflection() },
                                 onBack = { viewModel.closeResult() }
                             )
