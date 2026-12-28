@@ -1,0 +1,8 @@
+{
+  "name": "Remix SwapnaAI",
+  "description": "100% offline bilingual Hindi \u0026 English AI dream decoder with voice input, 110+ dream symbols, traditional and psychological insights, dream journal, and shareable cards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
